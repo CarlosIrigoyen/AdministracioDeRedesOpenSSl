@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  ssl-server:
+    build: .
+    container_name: nginx-ssl-server
+    ports:
+      - "8443:8443"
+    volumes:
+      - ssl_data:/root/ca
+    restart: unless-stopped
+
+volumes:
+  ssl_data:
